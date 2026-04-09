@@ -1,4 +1,4 @@
-package crud.prova._4;
+package crud.prova;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;
