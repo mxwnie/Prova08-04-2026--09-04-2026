@@ -1,43 +1,53 @@
 package crud.prova.Service;
 
-import crud.prova.Model.VeiculoModel;
+import crud.prova.Model.Veiculo;
 import crud.prova.Repository.VeiculoRepository;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
 
 import java.util.List;
 import java.util.Optional;
 
+@Service
 public class VeiculoService {
-    VeiculoRepository veiculoRepository;
+    @Autowired
+    VeiculoRepository veiculoRepo;
 
-    public VeiculoRepository getVeiculoRepository() {
-        return veiculoRepository;
+    public VeiculoRepository getVeiculoRepo() {
+        return veiculoRepo;
     }
 
-    public void setVeiculoRepository(VeiculoRepository veiculoRepository) {
-        this.veiculoRepository = veiculoRepository;
+    public void setVeiculoRepo(VeiculoRepository veiculoRepo) {
+        this.veiculoRepo = veiculoRepo;
     }
 
-    public VeiculoModel createVeiculo(){
-        VeiculoModel v = new VeiculoModel();
-        v.setModelo(v.getModelo());
-        v.setAnoFabricacao(v.getAnoFabricacao());
-        v.setPlaca(v.getPlaca());
-
-        return veiculoRepository.save(v);
+    public VeiculoService(VeiculoRepository veiculoRepo) {
+        this.veiculoRepo = veiculoRepo;
     }
 
-    public List<VeiculoModel> listVeiculo(){
-        return veiculoRepository.findAll();
+    public Veiculo createVeiculo(Veiculo veiculo){
+        return veiculoRepo.save(veiculo);
     }
 
-    public VeiculoModel updateVeiculo(Long id, VeiculoModel veiculoEditado){
-        return veiculoRepository.findById(id).map(VeiculoModel -> {
-            VeiculoModel.setModelo(veiculoEditado.getModelo());
-            VeiculoModel.setAnoFabricacao(veiculoEditado.getAnoFabricacao());
-            VeiculoModel.setPlaca(veiculoEditado.getPlaca());
-            return veiculoRepository.save(VeiculoModel);
+    public List<Veiculo> listVeiculo(){
+        return veiculoRepo.findAll();
+    }
+
+    public Optional<Veiculo> searchVeiculo(Long id){
+        return veiculoRepo.findById(id);
+    }
+
+    public Veiculo updateVeiculo(Long id, Veiculo veiculoEditado){
+        return veiculoRepo.findById(id).map(Veiculo -> {
+            Veiculo.setModelo(veiculoEditado.getModelo());
+            Veiculo.setAnoFabricacao(veiculoEditado.getAnoFabricacao());
+            Veiculo.setPlaca(veiculoEditado.getPlaca());
+            return veiculoRepo.save(Veiculo);
         }).orElseThrow(() -> new RuntimeException("Veiculo nao encontrado."));
     }
 
+    public void deleteVeiculo(Long id){
+        veiculoRepo.deleteById(id);
+    }
 
 }

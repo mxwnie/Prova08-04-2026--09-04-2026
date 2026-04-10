@@ -2,17 +2,27 @@ package crud.prova.Model;
 
 import jakarta.persistence.*;
 
-@Entity(name = "Veiculo")
+import java.util.List;
+
+@Entity(name = "veiculo")
 @Table(name = "tb_veiculo")
-public class VeiculoModel {
+public class Veiculo {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
     private String modelo;
     private int anoFabricacao;
+    @Column(unique = true)
     private String placa;
-    @OneToMany
-    private AcessorioModel item;
+
+    public Veiculo(){ }
+
+    public Veiculo(Long id, String modelo, int anoFabricacao, String placa) {
+        this.id = id;
+        this.modelo = modelo;
+        this.anoFabricacao = anoFabricacao;
+        this.placa = placa;
+    }
 
     public Long getId() {
         return id;
@@ -44,13 +54,5 @@ public class VeiculoModel {
 
     public void setPlaca(String placa) {
         this.placa = placa;
-    }
-
-    public AcessorioModel getItem() {
-        return item;
-    }
-
-    public void setItem(AcessorioModel item) {
-        this.item = item;
     }
 }

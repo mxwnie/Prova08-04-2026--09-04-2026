@@ -1,0 +1,41 @@
+body{
+    background-color: black;
+}
+
+h1, h2, h3, h4, h5, h6, p{
+    color: whitesmoke;
+    font-family: 'Courier New', Courier, monospace;
+}
+
+.header{
+    background-color: rgb(15, 14, 14);
+    height: 70px;
+    width: 1450px;
+    padding: 10px;
+    font-size: medium;
+    border-radius: 10px;
+}
+.titulo{
+    text-align: center;
+}
+.form{
+    color: whitesmoke;
+    background-color: rgb(15, 14, 14);
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 30px;
+    font-weight: 550;
+    padding: 30px;
+    height: fit-content;
+    width: 600px;
+    display: flex;
+    justify-self: center;
+    
+}
+
+input{
+    background-color: whitesmoke;
+    display: flex;
+    justify-self: center;
+    width: 590px;
+    height: 30px;
+}
